@@ -1,4 +1,13 @@
 /*Menüü nupp on aktiivne olenevalt lehest, võib ka teise loogika abil teha, praegu tegin nii.*/
+nav .oppekava-nav{
+  background-color: white;
+  color: #09185f;
+  border-radius: 5px; 
+}
+nav .oppekava-nav:hover{
+  background-color: rgb(255,255,255,0.25);
+  outline-color: white;
+}
 .active {
   background-color: #063f3f;
   color: cyan;

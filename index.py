@@ -75,9 +75,9 @@ def ennustaja(hinded, ainepunktid, soovitud):
     #print(ainepunktide_summa, 'ainepunktide_summa')
     #print(puuduv_ainepunkt, 'puuduv_ainepunkt')
     """
-    Proovime kõiki puuduvaid hindeid vahemikus 0-5
+    Proovime kõiki puuduvaid hindeid vahemikus 1-5
     """
-    kombinatsioonid = itertools.product(range(6), repeat=len(puuduvad))
+    kombinatsioonid = itertools.product(range(1, 6), repeat=len(puuduvad))
 
     väiksem_summa = 0
         
@@ -140,7 +140,6 @@ seda kasutame kui on puuduv hinne oppekava vaates
 def üld_ennustaja(hinded_list, ainepunktid_list, soovitud):
     summa = 0
     ainepunktide_summa = 0
-    #puuduv_ainepunkt = 0
     puuduvad = []
     sobivad = []
     for hinded, ainepunktid in zip(hinded_list, ainepunktid_list):
@@ -151,36 +150,26 @@ def üld_ennustaja(hinded_list, ainepunktid_list, soovitud):
                         
                     link: https://ut.ee/et/sisu/keskmine-hinne
                     """
-                        #print(i)
-                        #print(hinded[i], 'hinded')
-                        #print(ainepunktid[i], 'ainepunktid')
-
                     summa += hinded[i] * ainepunktid[i]
                     ainepunktide_summa += ainepunktid[i]
-                
-                    #print(summa)
-                    #print(ainepunktide_summa)
                 else:
                     """
                     kui hinne on tühi, siis läheb siia
                     """
-                    #puuduv_ainepunkt += ainepunktid[i]
                     puuduvad.append(ainepunktid[i])
 
     puuduv_ap = sum(puuduvad)
     kogu_ap = ainepunktide_summa + puuduv_ap
-        #print(summa, 'summa')
-        #print(ainepunktide_summa, 'ainepunktide_summa')
-        #print(puuduv_ainepunkt, 'puuduv_ainepunkt')
     """
-    Proovime kõiki puuduvaid hindeid vahemikus 0-5
+    Proovime kõiki puuduvaid hindeid vahemikus 1-5
     """
-    kombinatsioonid = itertools.product(range(6), repeat=len(puuduvad))
+    kombinatsioonid = itertools.product(range(1, 6), repeat=len(puuduvad))
+    for i in kombinatsioonid:
+        print(i)
 
     väiksem_summa = 0
     
     for kombinatsioon in kombinatsioonid:
-        #print(kombinatsioon)
         uus_summa = summa
         uus_ap = []
         """
@@ -188,7 +177,6 @@ def üld_ennustaja(hinded_list, ainepunktid_list, soovitud):
         """
         for j in range(len(puuduvad)):
             uus_summa += kombinatsioon[j] * puuduvad[j]
-            #print(ainepunktid[puuduvad[j]])
             uus_ap.append(puuduvad[j])
         
         keskmine = int((uus_summa / kogu_ap) * 10) / 10
@@ -199,13 +187,12 @@ def üld_ennustaja(hinded_list, ainepunktid_list, soovitud):
         """
         if keskmine >= soovitud:
             if väiksem_summa == 0 or uus_summa < väiksem_summa:
-                #print(uus_summa, väiksem_summa, keskmine, uus_ap)
                 sobivad = list(zip(kombinatsioon, uus_ap))
-                #sobivad.append(kombinatsioon)
                 väiksem_summa = uus_summa
-        
+
+    print(väiksem_summa/kogu_ap)
     if not sobivad:
-        return "soovitud hinne pole võimalik saada"
+        return -1 #Tagastame -1 kui soovitud keskmist pole võimalik saavutada
         
     return sobivad
 

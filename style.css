@@ -2,6 +2,10 @@
 * {
   box-sizing: border-box;
 }
+html {
+  scrollbar-gutter: stable;
+  background-color: #09185f;
+}
 body {
   min-height: 100vh;
   margin: 0;
@@ -58,7 +62,8 @@ footer {
   outline-offset: 4px;
 }
 .logo img {
-  height:2.5rem;
+  height: 100%;
+  max-height:3.5rem;
   width: auto;
   display: block;
 }

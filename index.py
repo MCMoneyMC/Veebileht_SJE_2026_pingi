@@ -90,26 +90,28 @@ def ennustaja(hinded, ainepunktid, soovitud):
         """
         for j in range(len(puuduvad)):
             uus_summa += kombinatsioon[j] * ainepunktid[puuduvad[j]]
+            #print(kombinatsioon[j])
             #print(ainepunktid[puuduvad[j]])
             uus_ap.append(ainepunktid[puuduvad[j]])
-            
-        keskmine = int((uus_summa / kogu_ap) * 10) / 10
 
-        """
-        Kui keskmine on suurem või võrdne kui soovitud ja "väiksem_summa" on tühi või leiame väiksem_summa abil,
-        mis on kõige väiksemad hinded ja nende ainepunktid, millega saab soovitud hinnet,
-        siis lisame või muudame "sobivad" väärtust
-        """
-        if keskmine >= soovitud:
-            if väiksem_summa == 0 or uus_summa < väiksem_summa:
-                #print(uus_summa, väiksem_summa, keskmine, uus_ap)
+        if väiksem_summa == 0 or uus_summa < väiksem_summa:
+            keskmine = int((uus_summa / kogu_ap) * 10) / 10
+
+            """
+            Kui keskmine on suurem või võrdne kui soovitud ja "väiksem_summa" on tühi või leiame väiksem_summa abil,
+            mis on kõige väiksemad hinded ja nende ainepunktid, millega saab soovitud hinnet,
+            siis lisame või muudame "sobivad" väärtust
+            """
+            if keskmine >= soovitud:
+                    #print(uus_summa, väiksem_summa, keskmine, uus_ap)
                 sobivad = list(zip(kombinatsioon, uus_ap))
-                #sobivad.append(kombinatsioon)
+                    #sobivad.append(kombinatsioon)
                 väiksem_summa = uus_summa
 
     if not sobivad:
         return "soovitud hinne pole võimalik saada"
 
+    print(väiksem_summa, 'väiksem_summa')
     return sobivad
 
     #"""
@@ -131,6 +133,18 @@ siia lisame frontist aine hinded, ainepunktid ja soovitud hinne
 """
 hinded = [3, '', '', '']
 ainepunktid = [6, 3, 3, 6]
+soovitud = 4
+
+print(ennustaja(hinded, ainepunktid, soovitud))
+
+hinded = [3, '', 4]
+ainepunktid = [6, 6, 6, 6, 6]
+soovitud = 4
+
+#print(ennustaja(hinded, ainepunktid, soovitud))
+
+hinded = [3, '', '', '', '', '', '', '', '', '', '', '']
+ainepunktid = [6, 6, 6, 6, 3, 3, 6, 6, 6, 6, 3, 3]
 soovitud = 4
     
 print(ennustaja(hinded, ainepunktid, soovitud))
@@ -203,14 +217,21 @@ def üld_ennustaja(hinded_list, ainepunktid_list, soovitud):
                 sobivad = list(zip(kombinatsioon, uus_ap))
                 #sobivad.append(kombinatsioon)
                 väiksem_summa = uus_summa
-        
+
+    
     if not sobivad:
         return "soovitud hinne pole võimalik saada"
-        
+
+    print(väiksem_summa, 'väiksem_summa')
     return sobivad
 
 hinded_list = [[5, '', ''], [5, '', ''], [5, 3, '', '']]
 ainepunktid_list = [[6, 6, 6], [6, 6, 6], [6, 6, 6, 3]]
 soovitud = 4
 
-print(üld_ennustaja(hinded_list, ainepunktid_list, soovitud))
+#print(üld_ennustaja(hinded_list, ainepunktid_list, soovitud))
+
+hinded_list = [[1, '', '', '', '', ''], ['', '', '', '', '', '']]
+ainepunktid_list = [[6, 6, 6, 6, 3, 3], [6, 6, 6, 6, 3, 3]]
+
+#print(üld_ennustaja(hinded_list, ainepunktid_list, soovitud))

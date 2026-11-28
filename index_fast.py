@@ -93,6 +93,9 @@ def puuduvate_hinde_arvutaja(hinnete_summa, ainepunktide_summa, puuduvad_ained, 
 
 def semestri_arvutaja(hinded, ainepunktid, soovitud):
 
+    if not ainepunktid:
+        return "Ainepunktid puuduvad"
+
     hinnete_summa = 0
     ainepunktide_summa = 0
     puuduvad_ained = []
@@ -127,7 +130,15 @@ soovitud = 4
 
 print(semestri_arvutaja(hinded, ainepunktid, soovitud))
 
+hinded = ['', '']
+ainepunktid = []
+soovitud = 2
+print(semestri_arvutaja(hinded, ainepunktid, soovitud))
+
 def õppekava_arvutaja(hinded_list, ainepunktid_list, soovitud):
+
+    if not ainepunktid_list:
+        return "Ainepunktid puuduvad"
 
     hinnete_summa = 0
     ainepunktide_summa = 0

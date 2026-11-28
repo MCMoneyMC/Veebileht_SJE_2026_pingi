@@ -1,50 +1,275 @@
 /*Menüü nupp on aktiivne olenevalt lehest, võib ka teise loogika abil teha, praegu tegin nii.*/
+* {
+  box-sizing: border-box;
+}
+
 nav .semester-nav{
   background-color: white;
   color: #09185f;
   border-radius: 5px; 
 }
+
 nav .semester-nav:hover{
   background-color: rgb(255,255,255,0.25);
   outline-color: white;
 }
+
 .active {
   background-color: #063f3f;
   color: cyan;
   border-radius: 5px;
 }
+
 main {
-  background-color: #182957;
+  background: linear-gradient(135deg, #09185f 0%, #0a2ed1 50%, #09185f 100%);
   display: grid;
   place-items: center;
-  justify-content: space-evenly;
+  padding: 20px;
+  grid-template-columns: minmax(0, 1fr);
 }
+
+.semester-heading {
+  color: white;
+}
+
 .semester-block {
+  width: 100%;
+  max-width: 800px;
   backdrop-filter: blur(10px);
-  border: 1px solid #ffffff26;
-  box-shadow: 0 25px 45px #0000000d;
-  background: #ffffff26;
+  border: 1px solid #ffffff50;
+  box-shadow: 0 25px 45px #00d9ff0d;
+  background: #ffffff30;
   padding: 20px 30px;
-  min-height: 300px;
-  min-width: 100%;
+  min-height: 500px;
   border-radius: 25px;
+  transition: all 0.25s ease;
+  color: white;
 }
+
+.semester-block:hover {
+  border: 1px solid cyan;
+  box-shadow: 0px 0px 20px 1px cyan;
+  transform: scale(1.02);
+}
+
 .studies-container {
-  background-color: blue;
+  width: 100%;
   padding: 20px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  backdrop-filter: blur(10px);
+  border: 1px solid #ffffff50;
+  box-shadow: 0 25px 45px #00d9ff0d;
+  background: #ffffff25;
+  border-radius: 5px;
 }
+
 .study-row {
-  background-color: cyan;
+  backdrop-filter: blur(10px);
+  border: 1px solid #ffffff50;
+  box-shadow: 0 25px 45px #00d9ff0d;
+  background: #ffffff25;
+  border-radius: 5px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 0px 10px 0px 0px;
 }
-.semester-btns {
-  background-color: green;
-  padding: 20px 30px;
-}
-.calculating-section {
-  background-color: blueviolet;
-  padding: 20px 30px;
-}
+
 .delete-row-btn {
-  background-color: red;
-  color: yellow;
+  backdrop-filter: blur(10px);
+  border: 1px solid #00d9ff0d;
+  box-shadow: 0 25px 45px #00d9ff0d;
+  background: #ffffff25;
+  border-radius: 5px;
+  color: red;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+  max-width: 100%;
+  width: 50px;
+  transition: all 0.05s ease-in-out;
+}
+
+.delete-row-btn:hover {
+  scale: 1.2;
+  background: #ffffff50;
+}
+
+svg {
+  scale: 1.2;
+}
+
+svg:hover {
+  animation: shake 0.5s;
+  scale: 1.3;
+}
+
+@keyframes shake {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(5deg); }
+  50% { transform: rotate(0deg); }
+  75% { transform: rotate(-5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  backdrop-filter: blur(10px);
+  border: 1px solid #ffffff50;
+  box-shadow: 0 25px 45px #00d9ff0d;
+  background: #ffffff25;
+  border-radius: 5px;
+  color: #09185f;
+  font-weight: 650;
+  font-size: 16px;
+}
+
+select option {
+  color: #09185f;
+  font-weight: 650;
+}
+
+input::placeholder {
+  color: #09185f;
+  font-weight: 650;
+}
+
+.semester-btns {
+  backdrop-filter: blur(10px);
+  border: 1px solid #ffffff50;
+  box-shadow: 0 25px 45px #00d9ff0d;
+  background: #ffffff25;
+  border-radius: 5px;
+  padding: 20px 30px;
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  min-height: 100px;
+}
+
+.calculating-section {
+  backdrop-filter: blur(10px);
+  border: 1px solid #ffffff50;
+  box-shadow: 0 25px 45px #00d9ff0d;
+  background: #ffffff25;
+  border-radius: 5px;
+  padding: 20px 30px;
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  min-height: 100px;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.add-row-btn, .delete-btn {
+    width: 100%;
+    max-width: 100px;
+    box-sizing: border-box;
+    font-size: 18px;
+    font-weight: 650;
+    white-space: normal;
+    box-sizing: border-box;
+    border-radius: 5px;
+    border: 2px cyan solid;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #09185f;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+    overflow: hidden;
+    background-color: cyan;
+}
+
+.add-row-btn::before, .delete-btn::before {
+    content: "";
+    position: absolute;
+    width: 48px;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: block;
+    top: 0;
+    left: -100px;
+    transform: skewX(-45deg) translateX(0);
+    transition: none;
+}
+
+.add-row-btn:hover, .delete-btn:hover {
+    background-color: rgb(0, 255, 255, 0.25);
+    color: white;
+}
+
+.add-row-btn:hover::before, .delete-btn:hover::before {
+    transform: skewX(-45deg) translateX(600px);
+    transition: all 0.5s ease-in-out;
+}
+
+#calculate-btn {
+    width: 100%;
+    max-width: 100px;
+    min-height: 60px;
+    box-sizing: border-box;
+    font-size: 18px;
+    font-weight: 650;
+    white-space: normal;
+    box-sizing: border-box;
+    border-radius: 5px;
+    border: 2px cyan solid;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #09185f;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+    overflow: hidden;
+    background-color: cyan;
+}
+
+#calculate-btn::before {
+    content: "";
+    position: absolute;
+    width: 48px;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: block;
+    top: 0;
+    left: -100px;
+    transform: skewX(-45deg) translateX(0);
+    transition: none;
+}
+
+#calculate-btn:hover {
+    background-color: rgb(0, 255, 255, 0.25);
+    color: white;
+}
+
+#calculate-btn:hover::before {
+    transform: skewX(-45deg) translateX(600px);
+    transition: all 0.5s ease-in-out;
+}
+
+@media screen and (max-width: 768px) {
+  .semester-block, .studies-container {
+    padding: 15px;
+  }
+  .studies-container {
+    gap: 25px;
+  }
+  .study-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px 10px 10px 10px;
+  }
 }

@@ -1,31 +1,222 @@
+* {
+    box-sizing: border-box;
+}
+
 main {
     display: grid;
-    grid-template-columns: auto auto;
-    background-color: #182957;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 60px 80px;
+    gap: 30px 40px;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #09185f 0%, #0a2ed1 50%, #09185f 100%);
 }
 
 .introduction {
-    background-color: red;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    align-self: start;
+    width: 100%;
+    max-width: 700px;
+    box-sizing: border-box;
+    backdrop-filter: blur(10px);
+    border: 1px solid #ffffff50;
+    box-shadow: 0 25px 45px #00d9ff0d;
+    background: #ffffff30;
+    padding: 20px 30px;
+    min-height: 300px;
+    border-radius: 25px;
+    transition: all 0.25s ease;
+    color: white;
 }
-.instructions {
-    background-color: green;
+
+.introduction:hover, .instructions:hover {
+    border: 1px solid cyan;
+    box-shadow: 0px 0px 20px 1px cyan;
+    transform: scale(1.02);
 }
+
 .home-buttons {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
     display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 700px;
+    padding-top: 20px;
+    justify-content: center;
+    align-items: stretch;
 }
-.btn1 {
-  color: black;
-  text-align: center;
-  padding: 18px;
-  text-decoration: none;
-  font-size: 18px; 
-  background-color: aqua;
+
+.btn1, .btn2 {
+    width: 100%;
+    max-width: 250px;
+    box-sizing: border-box;
+    padding: 18px;
+    font-size: 18px;
+    font-weight: 650;
+    white-space: normal;
+    box-sizing: border-box;
+    border-radius: 5px;
+    border: 2px cyan solid;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #09185f;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+    overflow: hidden;
+    background-color: cyan;
 }
-.btn2 {
-  color: black;
-  text-align: center;
-  padding: 18px;
-  text-decoration: none;
-  font-size: 18px; 
-  background-color: aqua;
+
+.btn1::before, .btn2::before {
+    content: "";
+    position: absolute;
+    width: 48px;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: block;
+    top: 0;
+    left: -100px;
+    transform: skewX(-45deg) translateX(0);
+    transition: none;
+}
+.btn1:hover, .btn2:hover {
+    background-color: rgb(0, 255, 255, 0.25);
+    color: white;
+}
+
+.btn1:hover::before, .btn2:hover::before {
+    transform: skewX(-45deg) translateX(600px);
+    transition: all 0.5s ease-in-out;
+}
+
+.instructions {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: grid;
+    grid-template-rows: minmax(0, 0.2fr) minmax(0, 0.77fr);
+    row-gap: 20px; /**vertikaalne vahe**/
+    justify-self: end;
+    align-self: start;
+    max-width: 400px;
+    box-sizing: border-box;
+    backdrop-filter: blur(10px);
+    border: 1px solid #ffffff50;
+    box-shadow: 0 25px 45px #00d9ff0d;
+    background: #ffffff25;
+    padding: 20px 20px 0px;
+    min-height: 600px;
+    border-radius: 25px;
+    transition: all 0.25s ease;
+    color: white;
+}
+
+.instructions-header {
+    backdrop-filter: blur(10px);
+    border: 1px solid #ffffff50;
+    box-shadow: 0 25px 45px #00d9ff0d;
+    background: #ffffff25;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-left: 20px;
+}
+
+h2 {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    color: white;
+}
+
+h2:hover {
+    color: transparent;
+}
+
+h2:hover::after {
+    content: "#41+35 4#8 +92=1075-30 +00+46?";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    color: white;
+    animation: fx-decoder 1s steps(1) forwards;
+}
+
+@keyframes fx-decoder {
+    0%   { content: "#41+35 4#8 +92=1075-30 +00+46?"; }
+    20%  { content: "Ku1d35 K#8 k41k2l8a+0r t00+4b?"; }
+    40%  { content: "Ku1d35 KK# ka1ku14at0r t00t4b?"; }
+    60%  { content: "Ku1da5 KKH ka1ku14at0r t00tab?"; }
+    80%  { content: "Ku1das KKH kalku1aat0r t00tab?"; }
+    100% { content: "Kuidas KKH kalkulaator töötab?"; }
+}
+
+.instructions-content {
+    display: grid;
+    grid-template-columns: minmax(0, 0.3fr) minmax(0, 1fr);
+    row-gap: 20px; /**vertikaalne vahe**/
+    column-gap: 5px; /**horisontaalne vahe**/
+    backdrop-filter: blur(10px);
+    border: 1px solid #ffffff50;
+    box-shadow: 0 25px 45px #00d9ff0d;
+    background: #ffffff25;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: 650;
+    align-items: center;
+    align-content: start;
+    /**padding-left: 15px;**/
+}
+
+.instructions-numbers {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid #ffffff50;
+    box-shadow: 0 25px 45px #00d9ff0d;
+    background: #ffffff25;
+    border-radius: 5px;
+    height: 80px;
+    max-width: 100%;
+    font-size: 32px;
+}
+
+.instructions-steps {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid #ffffff50;
+    box-shadow: 0 25px 45px #00d9ff0d;
+    background: #ffffff25;
+    border-radius: 5px;
+    height: 80px;
+    max-width: 100%;
+    padding: 10px 10px 10px 10px;
+}
+
+@media screen and (max-width: 768px) {
+    main {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 20px;
+    }
+    .introduction, .home-buttons, .instructions {
+        grid-column: auto;
+        grid-row: auto;
+        max-width: 100%;
+    }
+    .home-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    .instructions, .instructions-content {
+        font-size: 16px;
+    }
 }

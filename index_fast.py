@@ -27,6 +27,13 @@ def ennustaja(hinded, ainepunktid, soovitud):
             puuduvad_ained.append(i)
             #print(ainepunktid[i], 'aine')
 
+    if puuduvad_ained == []:
+        keskmine = int((hinnete_summa / ainepunktide_summa) * 10) / 10
+        if keskmine >= soovitud:
+            return "soovitud hinne on juba saavutatud"
+        else:
+            return "soovitud hinne pole võimalik saada"
+
     puuduvad_ainepunktide_summa = sum(ainepunktid[i] for i in puuduvad_ained)
     kogu_ainepunktide_summa = ainepunktide_summa + puuduvad_ainepunktide_summa
     #print(hinnete_summa, 'hinnete_summa')
@@ -45,7 +52,7 @@ def ennustaja(hinded, ainepunktid, soovitud):
         #print(i, 'i')
         #print(kontroll_hinded[i], 'kontroll_hinded[i]')
 
-        while kontroll_hinded[i] < 5:
+        while kontroll_hinded[i] < 6:
             kontroll_summa = hinnete_summa
             kontroll_hinnete_ainepunktid = []
 
@@ -62,9 +69,11 @@ def ennustaja(hinded, ainepunktid, soovitud):
 
             #print(kontroll_hinded[i], 'kontroll_hinded[i]')
 
-            if keskmine >= soovitud:
+            if keskmine >= soovitud or kontroll_hinded[i] == 5:
                 #print(keskmine, 'keskmine', kontroll_summa, 'kontroll_summa')
                 sobivad = list(zip(kontroll_hinded, kontroll_hinnete_ainepunktid))
+                break
+            elif kontroll_hinded[i] == 5:
                 break
             else:
                 kontroll_hinded[i] += 1
@@ -81,15 +90,14 @@ def ennustaja(hinded, ainepunktid, soovitud):
 """
 siia lisame frontist aine hinded, ainepunktid ja soovitud hinne
 """
-hinded = [3, '', '', '']
-ainepunktid = [6, 3, 3, 6]
-soovitud = 4
-
+hinded = ['', '']
+ainepunktid = [6, 6]
+soovitud = 5
 print(ennustaja(hinded, ainepunktid, soovitud))
 
-hinded = [3, 5, 4]
-ainepunktid = [6, 12, 6]
-soovitud = 5
+hinded = [5, 5, 5]
+ainepunktid = [6, 6, 6]
+soovitud = 4
 
 print(ennustaja(hinded, ainepunktid, soovitud))
 
@@ -128,6 +136,13 @@ def üld_ennustaja(hinded_list, ainepunktid_list, soovitud):
                     """
                     puuduvad_ained.append(ainepunktid[i])
 
+    if puuduvad_ained == []:
+        keskmine = int((hinnete_summa / ainepunktide_summa) * 10) / 10
+        if keskmine >= soovitud:
+            return "soovitud hinne on juba saavutatud"
+        else:
+            return "soovitud hinne pole võimalik saada"
+
     puuduvad_ainepunktide_summa = sum(puuduvad_ained)
     kogu_ainepunktide_summa = ainepunktide_summa + puuduvad_ainepunktide_summa
         #print(hinnete_summa, 'hinnete_summa')
@@ -147,7 +162,7 @@ def üld_ennustaja(hinded_list, ainepunktid_list, soovitud):
             #print(i, 'i')
             #print(kontroll_hinded[i], 'kontroll_hinded[i]')
     
-        while kontroll_hinded[i] < 5:
+        while kontroll_hinded[i] < 6:
             kontroll_summa = hinnete_summa
             kontroll_hinnete_ainepunktid = []
     
@@ -158,7 +173,7 @@ def üld_ennustaja(hinded_list, ainepunktid_list, soovitud):
             for j in range(len(puuduvad_ained)):
                 kontroll_summa += kontroll_hinded[j] * puuduvad_ained[j]
                 kontroll_hinnete_ainepunktid.append(puuduvad_ained[j])
-                #print(kontroll_hinded[j], ainepunktid[puuduvad_ained[j]])
+                #print(kontroll_hinded[j], puuduvad_ained[j])
                 #print(ainepunktid[puuduvad_ained[j]])
     
             keskmine = int((kontroll_summa / kogu_ainepunktide_summa) * 10) / 10
@@ -168,6 +183,8 @@ def üld_ennustaja(hinded_list, ainepunktid_list, soovitud):
             if keskmine >= soovitud:
                 sobivad = list(zip(kontroll_hinded, kontroll_hinnete_ainepunktid))
                 break
+            elif kontroll_hinded[i] == 5:
+                break
             else:
                 kontroll_hinded[i] += 1
         
@@ -176,13 +193,21 @@ def üld_ennustaja(hinded_list, ainepunktid_list, soovitud):
 
     return sobivad
 
-hinded_list = [[5, '', ''], [5, '', ''], [5, 3, '', '']]
+
+hinded_list = [[4, 4, 4], [5, 2, 5], [5, 5, 1, 3]]
 ainepunktid_list = [[6, 6, 6], [6, 6, 6], [6, 6, 6, 3]]
-soovitud = 4
+soovitud = 3
+
+print(üld_ennustaja(hinded_list, ainepunktid_list, soovitud))
+
+hinded_list = [[1, '', ''], [5, '', ''], [5, 5, '', '']]
+ainepunktid_list = [[6, 6, 6], [6, 6, 6], [6, 6, 6, 3]]
+soovitud = 5
 
 print(üld_ennustaja(hinded_list, ainepunktid_list, soovitud))
 
 hinded_list = [['', '', '', '', '', ''], ['', '', '', '', '', '']]
 ainepunktid_list = [[6, 6, 6, 6, 3, 3], [6, 6, 6, 6, 3, 3]]
+soovitud = 4
 
 print(üld_ennustaja(hinded_list, ainepunktid_list, soovitud))

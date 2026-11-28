@@ -28,7 +28,7 @@ def puuduvate_ainete_leidja(hinnete_summa, ainepunktide_summa, puuduvad_ained, h
 
     return hinnete_summa, ainepunktide_summa, puuduvad_ained
 
-def puuduvate_hinde_arvutaja(hinnete_summa, ainepunktide_summa, puuduvad_ained):
+def puuduvate_hinde_arvutaja(hinnete_summa, ainepunktide_summa, puuduvad_ained, soovitud):
 
     #print(ainepunktide_summa, 'ainepunktide_summa')
     if puuduvad_ained == []:
@@ -91,7 +91,7 @@ def puuduvate_hinde_arvutaja(hinnete_summa, ainepunktide_summa, puuduvad_ained):
         #print(väiksem_summa, 'väiksem_summa')
     return sobivad
 
-def semestri_arvutaja(hinded, ainepunktid):
+def semestri_arvutaja(hinded, ainepunktid, soovitud):
 
     hinnete_summa = 0
     ainepunktide_summa = 0
@@ -99,7 +99,7 @@ def semestri_arvutaja(hinded, ainepunktid):
     
     hinnete_summa, ainepunktide_summa, puuduvad_ained = puuduvate_ainete_leidja(hinnete_summa, ainepunktide_summa, puuduvad_ained, hinded, ainepunktid)
 
-    return puuduvate_hinde_arvutaja(hinnete_summa, ainepunktide_summa, puuduvad_ained)
+    return puuduvate_hinde_arvutaja(hinnete_summa, ainepunktide_summa, puuduvad_ained, soovitud)
 
 """
 siia lisame frontist aine hinded, ainepunktid ja soovitud hinne (semestri vaade)
@@ -107,27 +107,27 @@ siia lisame frontist aine hinded, ainepunktid ja soovitud hinne (semestri vaade)
 hinded = ['', '']
 ainepunktid = [6, 6]
 soovitud = 5
-print(semestri_arvutaja(hinded, ainepunktid))
+print(semestri_arvutaja(hinded, ainepunktid, soovitud))
 
 hinded = [5, 5, 5]
 ainepunktid = [6, 6, 6]
 soovitud = 4
 
-print(semestri_arvutaja(hinded, ainepunktid))
+print(semestri_arvutaja(hinded, ainepunktid, soovitud))
 
 hinded = ['', '', '', '', '', '', '', '', '', '', '', '']
 ainepunktid = [6, 6, 6, 6, 3, 3, 6, 6, 6, 6, 3, 3]
 soovitud = 4
 
-print(semestri_arvutaja(hinded, ainepunktid))
+print(semestri_arvutaja(hinded, ainepunktid, soovitud))
 
 hinded = [3, '', '', '']
 ainepunktid = [6, 3, 3, 6]
 soovitud = 4
 
-print(semestri_arvutaja(hinded, ainepunktid))
+print(semestri_arvutaja(hinded, ainepunktid, soovitud))
 
-def õppekava_arvutaja(hinded_list, ainepunktid_list):
+def õppekava_arvutaja(hinded_list, ainepunktid_list, soovitud):
 
     hinnete_summa = 0
     ainepunktide_summa = 0
@@ -136,7 +136,7 @@ def õppekava_arvutaja(hinded_list, ainepunktid_list):
     for hinded, ainepunktid in zip(hinded_list, ainepunktid_list):
         hinnete_summa, ainepunktide_summa, puuduvad_ained = puuduvate_ainete_leidja(hinnete_summa, ainepunktide_summa, puuduvad_ained, hinded, ainepunktid)
 
-    return puuduvate_hinde_arvutaja(hinnete_summa, ainepunktide_summa, puuduvad_ained)
+    return puuduvate_hinde_arvutaja(hinnete_summa, ainepunktide_summa, puuduvad_ained, soovitud)
 
 
 """
@@ -147,16 +147,16 @@ hinded_list = [[4, 4, 4], [5, 2, 5], [5, 5, 1, 3]]
 ainepunktid_list = [[6, 6, 6], [6, 6, 6], [6, 6, 6, 3]]
 soovitud = 3
 
-print(õppekava_arvutaja(hinded_list, ainepunktid_list))
+print(õppekava_arvutaja(hinded_list, ainepunktid_list, soovitud))
 
 hinded_list = [[1, '', ''], [5, '', ''], [5, 5, '', '']]
 ainepunktid_list = [[6, 6, 6], [6, 6, 6], [6, 6, 6, 3]]
 soovitud = 5
 
-print(õppekava_arvutaja(hinded_list, ainepunktid_list))
+print(õppekava_arvutaja(hinded_list, ainepunktid_list, soovitud))
 
 hinded_list = [['', '', '', '', '', ''], ['', '', '', '', '', '']]
 ainepunktid_list = [[6, 6, 6, 6, 3, 3], [6, 6, 6, 6, 3, 3]]
 soovitud = 4
 
-print(õppekava_arvutaja(hinded_list, ainepunktid_list))
+print(õppekava_arvutaja(hinded_list, ainepunktid_list, soovitud))

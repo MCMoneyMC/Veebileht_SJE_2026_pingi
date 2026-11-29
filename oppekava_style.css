@@ -37,10 +37,8 @@ h1 {
 }
 
 .semester-block {
-  backdrop-filter: blur(10px);
-  border: 1px solid #ffffff50;
-  box-shadow: 0 25px 45px #00d9ff0d;
-  background: #ffffff30;
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.5);
   padding: 20px;
   min-height: 300px;
   width: 100%;
@@ -61,18 +59,14 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  backdrop-filter: blur(10px);
-  border: 1px solid #ffffff50;
-  box-shadow: 0 25px 45px #00d9ff0d;
-  background: #ffffff25;
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 5px;
 }
 
 .study-row {
-  backdrop-filter: blur(10px);
-  border: 1px solid #ffffff50;
-  box-shadow: 0 25px 45px #00d9ff0d;
-  background: #ffffff25;
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 5px;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 0.7fr) minmax(0, 0.9fr);
@@ -83,10 +77,8 @@ h1 {
 }
 
 .delete-row-btn {
-  backdrop-filter: blur(10px);
-  border: 1px solid #00d9ff0d;
-  box-shadow: 0 25px 45px #00d9ff0d;
-  background: #ffffff25;
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 5px;
   color: red;
   display: flex;
@@ -124,10 +116,8 @@ input, select {
   width: 100%;
   padding: 10px;
   box-sizing: border-box;
-  backdrop-filter: blur(10px);
-  border: 1px solid #ffffff50;
-  box-shadow: 0 25px 45px #00d9ff0d;
-  background: #ffffff25;
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 5px;
   color: #09185f;
   font-weight: 650;
@@ -146,10 +136,8 @@ input::placeholder {
 }
 
 .semester-btns {
-  backdrop-filter: blur(10px);
-  border: 1px solid #ffffff50;
-  box-shadow: 0 25px 45px #00d9ff0d;
-  background: #ffffff25;
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 5px;
   padding: 20px 30px;
   display: flex;
@@ -213,10 +201,8 @@ input::placeholder {
 }
 
 .calculating-section {
-  backdrop-filter: blur(10px);
-  border: 1px solid #ffffff50;
-  box-shadow: 0 25px 45px #00d9ff0d;
-  background: #ffffff25;
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.5);
   padding: 20px 30px;
   box-sizing: border-box;
   display: grid;

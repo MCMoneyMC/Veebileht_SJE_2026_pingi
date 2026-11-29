@@ -7,6 +7,6 @@ function loadComponent(file, elementTag) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  loadComponent('header.html', 'header');
-  loadComponent('footer.html', 'footer');
+  loadComponent('additional_html/header.html', 'header');
+  loadComponent('additional_html/footer.html', 'footer');
 });

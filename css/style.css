@@ -1,11 +1,8 @@
-/*Muuta vastavalt vajadusele, kommenteeritud asjad peaks uncommentima ja ära tegema*/
 * {
   box-sizing: border-box;
+  scrollbar-color: cyan #09185f;
 }
-html {
-  scrollbar-gutter: stable;
-  background-color: #09185f;
-}
+
 body {
   min-height: 100vh;
   margin: 0;
@@ -13,20 +10,24 @@ body {
   grid-template-rows: auto 1fr auto; /* header, main, footer*/
   font-family: "Raleway", sans-serif;
 }
+
 nav {
   justify-self: end;
   display: grid;
   grid-auto-flow: column;
   gap: 0.5rem;
 }
+
 nav a {
   float: left;
   color: #ffffff;
   text-align: center;
   padding: 18px;
   text-decoration: none;
-  font-size: 18px; 
+  font-size: 18px;
+  transition: all 0.05s  ease-in-out;
 }
+
 nav a:hover {
   background-color: rgb(0, 255, 255, 0.25);
   outline: 2.5px solid cyan;
@@ -34,6 +35,7 @@ nav a:hover {
   border-radius: 5px;
   color: #ffffff;
 }
+
 header, footer {
   font-weight: 650;
   background-color: #09185f;
@@ -42,14 +44,17 @@ header, footer {
   display: grid;
   align-items: center;
 }
+
 header {
   grid-template-columns: 1fr 1fr;
   align-items: center;
 }
+
 footer {
   grid-template-columns: max-content 1fr 1fr;
   gap: 1.5rem;
 }
+
 .logo {
   justify-self: start;
   display: inline-block;
@@ -58,20 +63,23 @@ footer {
   text-decoration: none;
   font-size: 18px;
 }
+
 .logo:focus-visible {
   outline-offset: 4px;
 }
+
 .logo img {
-  height: 100%;
-  max-height:3.5rem;
+  height:2.5rem;
   width: auto;
   display: block;
 }
+
 .moto .authors {
   background-color: aqua;
   display: flex;
   color: white;
 }
+
 .moto {
   font-size: 18px; 
   float: left;
@@ -79,6 +87,11 @@ footer {
   text-align: left;
   white-space: normal;
 }
+
+.logo:hover {
+  scale: calc(1.05);
+}
+
 .authors {
   font-size: 18px; 
   float: right;
@@ -86,7 +99,7 @@ footer {
   text-align: right;
   white-space: normal;
 }
-/*Google ütles, et 320px võiks olla väikseim ekraan width*/
+
 @media screen and (max-width: 768px) {
   .header a {
     float: none;

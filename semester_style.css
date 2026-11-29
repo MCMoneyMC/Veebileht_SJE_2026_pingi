@@ -1,4 +1,3 @@
-/*Menüü nupp on aktiivne olenevalt lehest, võib ka teise loogika abil teha, praegu tegin nii.*/
 * {
   box-sizing: border-box;
 }
@@ -72,7 +71,7 @@ main {
   background: #ffffff25;
   border-radius: 5px;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 0.3fr) repeat(4, minmax(0, 1fr));
   gap: 10px;
   align-items: center;
   width: 100%;
@@ -261,7 +260,7 @@ input::placeholder {
     transition: all 0.5s ease-in-out;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 1024px) {
   .semester-block, .studies-container {
     padding: 15px;
   }

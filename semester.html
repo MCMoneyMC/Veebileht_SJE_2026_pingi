@@ -21,7 +21,7 @@
                     </button>
                     <input type="text" class="study-code" placeholder="Aine kood">
                     <input type="text" class="study-name" placeholder="Aine nimi">
-                    <input type="number" class="study-eap" min="1" step="0.25" placeholder="EAP"> <!--Kas tõkestada EAP-de suurust ja kas piirata mitu tähemärki saab sisestada, kasutaja saab ka sisestada e praegusel hetkel?-->
+                    <input type="number" class="study-eap" min="0.25" step="0.25" placeholder="EAP" onchange="if(this.value !== '' && this.value < 0.25) this.value = 0.25;">
                     <select class="study-grade">
                         <option value="">Vali hinne</option>
                         <option value="5">A</option>
@@ -38,7 +38,7 @@
                     </button>
                     <input type="text" class="study-code" placeholder="Aine kood">
                     <input type="text" class="study-name" placeholder="Aine nimi">
-                    <input type="number" class="study-eap" min="1" step="0.25" placeholder="EAP"> <!--Kas tõkestada EAP-de suurust ja kas piirata mitu tähemärki saab sisestada, kasutaja saab ka sisestada e praegusel hetkel?-->
+                    <input type="number" class="study-eap" min="0.25" step="0.25" placeholder="EAP" onchange="if(this.value !== '' && this.value < 0.25) this.value = 0.25;">
                     <select class="study-grade">
                         <option value="">Vali hinne</option>
                         <option value="5">A</option>
@@ -55,7 +55,7 @@
                     </button>
                     <input type="text" class="study-code" placeholder="Aine kood">
                     <input type="text" class="study-name" placeholder="Aine nimi">
-                    <input type="number" class="study-eap" min="1" step="0.25" placeholder="EAP"> <!--Kas tõkestada EAP-de suurust ja kas piirata mitu tähemärki saab sisestada, kasutaja saab ka sisestada e praegusel hetkel?-->
+                    <input type="number" class="study-eap" min="0.25" step="0.25" placeholder="EAP" onchange="if(this.value !== '' && this.value < 0.25) this.value = 0.25;">
                     <select class="study-grade">
                         <option value="">Vali hinne</option>
                         <option value="5">A</option>
@@ -72,7 +72,7 @@
                     </button>
                     <input type="text" class="study-code" placeholder="Aine kood">
                     <input type="text" class="study-name" placeholder="Aine nimi">
-                    <input type="number" class="study-eap" min="1" step="0.25" placeholder="EAP"> <!--Kas tõkestada EAP-de suurust ja kas piirata mitu tähemärki saab sisestada, kasutaja saab ka sisestada e praegusel hetkel?-->
+                    <input type="number" class="study-eap" min="0.25" step="0.25" placeholder="EAP" onchange="if(this.value !== '' && this.value < 0.25) this.value = 0.25;">
                     <select class="study-grade">
                         <option value="">Vali hinne</option>
                         <option value="5">A</option>
@@ -89,7 +89,7 @@
                     </button>
                     <input type="text" class="study-code" placeholder="Aine kood">
                     <input type="text" class="study-name" placeholder="Aine nimi">
-                    <input type="number" class="study-eap" min="1" step="0.25" placeholder="EAP"> <!--Kas tõkestada EAP-de suurust ja kas piirata mitu tähemärki saab sisestada, kasutaja saab ka sisestada e praegusel hetkel?-->
+                    <input type="number" class="study-eap" min="0.25" step="0.25" placeholder="EAP" onchange="if(this.value !== '' && this.value < 0.25) this.value = 0.25;">
                     <select class="study-grade">
                         <option value="">Vali hinne</option>
                         <option value="5">A</option>
@@ -101,25 +101,15 @@
                     </select>
                 </div>
             </div>
-            <!--Kui soovid kõiki nuppe ühes konteineris, siis kustuta järgnev kood kuni järgmise kommentaarini, kus on kood, milles nupud on kõik ühe kastis.-->
             <div class="semester-btns">
                 <button type="button" class="add-row-btn">Lisa rida</button>
                 <button type="button" class="delete-btn">Tühjenda</button>
             </div>
             <section class="calculating-section">
                 <label for="desired-threshold">Soovitud lävend:</label>
-                <input type="number" id="desired-threshold" min="0" max="5" step="0.01" placeholder="nt 4.0"> <!--Kas tõkestada lävendi suurust sisestamisel?-->
-                <!--<input type="number" id="desired-threshold" min="0" max="5" step="0.01" placeholder="nt 4.0" oninput="if(this.value > 5) this.value = 5; if(this.value < 0) this.value = 0;">-->
+                <input type="number" id="desired-threshold" min="0" max="5" step="0.01" placeholder="nt 4.0" oninput="if(this.value > 5) this.value = 5; if(this.value < 0) this.value = 0;">
                 <button type="button" id="calculate-btn">Kalkuleeri</button>
             </section>
-            <!--All pool on kood, kus nupud on ühes konteineris-->
-            <!--<section class="semester-btns">
-                    <button type="button" class="add-row-btn">Lisa rida</button>
-                    <button type="button" class="delete-btn">Tühjenda</button>
-                    <label for="desired-threshold">Soovitud lävend</label>
-                    <input type="number" id="desired-threshold" min="0" max="5" step="0.01" placeholder="nt 4.0">
-                    <button type="button" id="calculate-btn">Kalkuleeri</button>
-            </section>-->
         <div id="answers-container"></div>
         <!--JS saab seda templatei alati juurde lisada-->
         <template id="study-row-template">
@@ -129,7 +119,7 @@
                 </button>
                 <input type="text" class="study-code" placeholder="Aine kood">
                 <input type="text" class="study-name" placeholder="Aine nimi">
-                <input type="number" class="study-eap" min="1" step="0.25" placeholder="EAP"> <!--Kas tõkestada EAP-de suurust ja kas piirata mitu tähemärki saab sisestada, kasutaja saab ka sisestada e praegusel hetkel?-->
+                <input type="number" class="study-eap" min="0.25" step="0.25" placeholder="EAP" onchange="if(this.value !== '' && this.value < 0.25) this.value = 0.25;">
                 <select class="study-grade">
                     <option value="">Vali hinne</option>
                     <option value="5">A</option>

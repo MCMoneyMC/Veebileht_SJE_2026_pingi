@@ -1,237 +1,173 @@
-import math
-import itertools
-"""
-siia lisame frontist aine hinded ja ainepunktid
-"""
-hinded = [5, 3]
-ainepunktid = [6, 3]
-"""
-seda kasutame kui ei ole puuduvat hinnet
-"""
-def kaalutud_keskmine(hinded, ainepunktid):
-    summa = 0
-    ainepunktide_summa = 0
+def puuduvate_ainete_leidja(hinnete_summa, ainepunktide_summa, puuduvad_ained, hinded, ainepunktid):
 
     for i in range(len(hinded)):
-        """
-        Kaalutud keskmise arvutamisel tuleb aga arvesse võtta ka ainepunktide arv (hinne x ainepunktid), mis tuleb läbi jagada ainepunktide koguarvuga.
-        link: https://ut.ee/et/sisu/keskmine-hinne
-        """
-        #print(i)
-        #print(hinded[i], 'hinded')
-        #print(ainepunktid[i], 'ainepunktid')
-
-        summa += hinded[i] * ainepunktid[i]
-        ainepunktide_summa += ainepunktid[i]
-
-    #print(summa)
-    #print(ainepunktide_summa)
-    """
-    ei kasuta round, kuna me tahame leida ümardada 0.1 kohalt allapoole, mitte lähima ujukomaarvuni (vt: "Kaalutud Keskmine hinne" näide)
-    """
-    return int((summa / ainepunktide_summa) * 10) / 10
-
-#print(kaalutud_keskmine(hinded, ainepunktid))
-"""
-seda kasutame kui on puuduv hinne semester vaates
-"""
-def ennustaja(hinded, ainepunktid, soovitud):
-
-    summa = 0
-    ainepunktide_summa = 0
-    #puuduv_ainepunkt = 0
-    puuduvad = []
-    #puuduvate_ainepunkt = []
-    sobivad = []
-    
-    for i in range(len(hinded)):
-        if hinded[i] != '':
-            """
-            Kaalutud keskmise arvutamisel tuleb aga arvesse võtta ka ainepunktide arv (hinne x ainepunktid), mis tuleb läbi jagada ainepunktide koguarvuga.
-                
-            link: https://ut.ee/et/sisu/keskmine-hinne
-            """
+            if hinded[i] != '':
+                """
+                Kaalutud keskmise arvutamisel tuleb aga arvesse võtta ka ainepunktide arv (hinne x ainepunktid), mis tuleb läbi jagada ainepunktide koguarvuga.
+                    
+                link: https://ut.ee/et/sisu/keskmine-hinne
+                """
                 #print(i)
                 #print(hinded[i], 'hinded')
                 #print(ainepunktid[i], 'ainepunktid')
-        
-            summa += hinded[i] * ainepunktid[i]
-            ainepunktide_summa += ainepunktid[i]
-        
-            #print(summa)
-            #print(ainepunktide_summa)
-        else:
-            """
-            kui hinne on tühi, siis läheb siia
-            """
-            #puuduv_ainepunkt += ainepunktid[i]
-            puuduvad.append(i)
-            #puuduvate_ainepunkt.append(ainepunktid[i])
-            #print(ainepunktid[i], 'aine')
+            
+                hinnete_summa += hinded[i] * ainepunktid[i]
+                ainepunktide_summa += ainepunktid[i]
+            
+                #print(hinnete_summa)
+                #print(ainepunktide_summa)
+            else:
+                """
+                kui hinne on tühi, siis läheb siia
+                """
+                puuduvad_ained.append(ainepunktid[i])
+                #print(i, 'puuduvad_ained')
 
-    puuduv_ap = sum(ainepunktid[i] for i in puuduvad)
-    kogu_ap = ainepunktide_summa + puuduv_ap
-    #print(summa, 'summa')
+    #print(hinnete_summa, 'hinnete_summa')
     #print(ainepunktide_summa, 'ainepunktide_summa')
-    #print(puuduv_ainepunkt, 'puuduv_ainepunkt')
-    """
-    Proovime kõiki puuduvaid hindeid vahemikus 1-5
-    """
-    kombinatsioonid = itertools.product(range(1, 6), repeat=len(puuduvad))
 
-    väiksem_summa = 0
-        
-    for kombinatsioon in kombinatsioonid:
-        #print(kombinatsioon)
-        uus_summa = summa
-        uus_ap = []
-        """
-        loopime kõik puuduvad hinded läbi, ja lisame uuele summale kombinatsioon hinne ja selle ainepunkt
-        """
-        for j in range(len(puuduvad)):
-            uus_summa += kombinatsioon[j] * ainepunktid[puuduvad[j]]
-            #print(kombinatsioon[j])
-            #print(ainepunktid[puuduvad[j]])
-            uus_ap.append(ainepunktid[puuduvad[j]])
+    return hinnete_summa, ainepunktide_summa, puuduvad_ained
 
-        if väiksem_summa == 0 or uus_summa < väiksem_summa:
-            keskmine = int((uus_summa / kogu_ap) * 10) / 10
+def puuduvate_hinde_arvutaja(hinnete_summa, ainepunktide_summa, puuduvad_ained, soovitud):
 
-            """
-            Kui keskmine on suurem või võrdne kui soovitud ja "väiksem_summa" on tühi või leiame väiksem_summa abil,
-            mis on kõige väiksemad hinded ja nende ainepunktid, millega saab soovitud hinnet,
-            siis lisame või muudame "sobivad" väärtust
-            """
+    #print(ainepunktide_summa, 'ainepunktide_summa')
+    if puuduvad_ained == []:
+        keskmine = int((hinnete_summa / ainepunktide_summa) * 10) / 10
+        if keskmine >= soovitud:
+            return "soovitud hinne on juba saavutatud"
+        else:
+            return "soovitud hinne pole võimalik saada"
+
+    puuduvad_ainepunktide_summa = sum(puuduvad_ained)
+    kogu_ainepunktide_summa = ainepunktide_summa + puuduvad_ainepunktide_summa
+        #print(hinnete_summa, 'hinnete_summa')
+        #print(ainepunktide_summa, 'ainepunktide_summa')
+        #print(puuduv_ainepunkt, 'puuduv_ainepunkt')
+    
+        # Ei tea kas mulle see nimi meeldib, aga vaatan hiljem
+        # Lisame siia jäerjendi, kus on nii palju "5" kui on puuduvaid aineid / hindeid, et saaks järgmises looppis neid muuta.
+    kontroll_hinded = [5] * len(puuduvad_ained)
+    
+    sobivad = []
+    
+    for i in range(len(kontroll_hinded)):
+        kontroll_hinded[i] = 1
+    
+            #print(i, 'i')
+            #print(kontroll_hinded[i], 'kontroll_hinded[i]')
+    
+        while kontroll_hinded[i] < 6:
+            kontroll_summa = hinnete_summa
+            kontroll_hinnete_ainepunktid = []
+    
+                #print(kontroll_hinded[i], 'kontroll_hinded[i]')
+                #print(counter, 'counter')
+    
+            for j in range(len(puuduvad_ained)):
+                kontroll_summa += kontroll_hinded[j] * puuduvad_ained[j]
+                kontroll_hinnete_ainepunktid.append(puuduvad_ained[j])
+                    #print(kontroll_hinded[j], puuduvad_ained[j])
+                    #print(ainepunktid[puuduvad_ained[j]])
+    
+            keskmine = int((kontroll_summa / kogu_ainepunktide_summa) * 10) / 10
+    
+            #print(kontroll_hinded[i], 'kontroll_hinded[i]')
+    
             if keskmine >= soovitud:
-                    #print(uus_summa, väiksem_summa, keskmine, uus_ap)
-                sobivad = list(zip(kombinatsioon, uus_ap))
-                    #sobivad.append(kombinatsioon)
-                väiksem_summa = uus_summa
-
+                    #print(keskmine, 'keskmine', kontroll_summa, 'kontroll_summa')
+                sobivad = list(zip(kontroll_hinded, kontroll_hinnete_ainepunktid))
+                break
+            elif kontroll_hinded[i] == 5:
+                break
+            else:
+                kontroll_hinded[i] += 1
+    
+        #print(kontroll_summa, 'kontroll_summa', keskmine)
+    
     if not sobivad:
+            #print(kontroll_hinded, 'kontroll_hinded')
         return "soovitud hinne pole võimalik saada"
-
-    print(väiksem_summa, 'väiksem_summa')
+    
+        #print(väiksem_summa, 'väiksem_summa')
     return sobivad
 
-    #"""
-    #Leiame puuduva hinde: korrutame soovitud keskmise kõikide ainepunktide koguarvuga,
-    #lahutame sellest olemasolevate hinnete kaalutud summa
-    #ning jagame tulemuse puuduva aine ainepunktidega.
-    #"""
-    #vajalik_hinne = (soovitud * (ainepunktide_summa + puuduv_ainepunkt) - summa ) / puuduv_ainepunkt
-    #"""
-    #kasutan round, et leida kõrge vajalik hinne et soovitud hinde saada
-    #"""
-    #if math.ceil(vajalik_hinne) > 5:
-    #    return "soovitud pole võimalik saada"
-    #else:
-    #    return math.ceil(vajalik_hinne)
+def semestri_arvutaja(hinded, ainepunktid, soovitud):
+
+    if not ainepunktid:
+        return "Ainepunktid puuduvad"
+
+    hinnete_summa = 0
+    ainepunktide_summa = 0
+    puuduvad_ained = []
+    
+    hinnete_summa, ainepunktide_summa, puuduvad_ained = puuduvate_ainete_leidja(hinnete_summa, ainepunktide_summa, puuduvad_ained, hinded, ainepunktid)
+
+    return puuduvate_hinde_arvutaja(hinnete_summa, ainepunktide_summa, puuduvad_ained, soovitud)
 
 """
-siia lisame frontist aine hinded, ainepunktid ja soovitud hinne
+siia lisame frontist aine hinded, ainepunktid ja soovitud hinne (semestri vaade)
 """
+hinded = ['', '']
+ainepunktid = [6, 6]
+soovitud = 5
+print(semestri_arvutaja(hinded, ainepunktid, soovitud))
+
+hinded = [5, 5, 5]
+ainepunktid = [6, 6, 6]
+soovitud = 4
+
+print(semestri_arvutaja(hinded, ainepunktid, soovitud))
+
+hinded = ['', '', '', '', '', '', '', '', '', '', '', '']
+ainepunktid = [6, 6, 6, 6, 3, 3, 6, 6, 6, 6, 3, 3]
+soovitud = 4
+
+print(semestri_arvutaja(hinded, ainepunktid, soovitud))
+
 hinded = [3, '', '', '']
 ainepunktid = [6, 3, 3, 6]
 soovitud = 4
 
-print(ennustaja(hinded, ainepunktid, soovitud))
+print(semestri_arvutaja(hinded, ainepunktid, soovitud))
 
-hinded = [3, '', 4]
-ainepunktid = [6, 6, 6, 6, 6]
-soovitud = 4
+hinded = ['', '']
+ainepunktid = []
+soovitud = 2
+print(semestri_arvutaja(hinded, ainepunktid, soovitud))
 
-#print(ennustaja(hinded, ainepunktid, soovitud))
+def õppekava_arvutaja(hinded_list, ainepunktid_list, soovitud):
 
-hinded = [3, '', '', '', '', '', '', '', '', '', '', '']
-ainepunktid = [6, 6, 6, 6, 3, 3, 6, 6, 6, 6, 3, 3]
-soovitud = 4
-    
-print(ennustaja(hinded, ainepunktid, soovitud))
-"""
-seda kasutame kui on puuduv hinne oppekava vaates
-"""
-def üld_ennustaja(hinded_list, ainepunktid_list, soovitud):
-    summa = 0
+    if not ainepunktid_list:
+        return "Ainepunktid puuduvad"
+
+    hinnete_summa = 0
     ainepunktide_summa = 0
-    #puuduv_ainepunkt = 0
-    puuduvad = []
-    sobivad = []
+    puuduvad_ained = []
+
     for hinded, ainepunktid in zip(hinded_list, ainepunktid_list):
-        for i in range(len(hinded)):
-                if hinded[i] != '':
-                    """
-                    Kaalutud keskmise arvutamisel tuleb aga arvesse võtta ka ainepunktide arv (hinne x ainepunktid), mis tuleb läbi jagada ainepunktide koguarvuga.
-                        
-                    link: https://ut.ee/et/sisu/keskmine-hinne
-                    """
-                        #print(i)
-                        #print(hinded[i], 'hinded')
-                        #print(ainepunktid[i], 'ainepunktid')
+        hinnete_summa, ainepunktide_summa, puuduvad_ained = puuduvate_ainete_leidja(hinnete_summa, ainepunktide_summa, puuduvad_ained, hinded, ainepunktid)
 
-                    summa += hinded[i] * ainepunktid[i]
-                    ainepunktide_summa += ainepunktid[i]
-                
-                    #print(summa)
-                    #print(ainepunktide_summa)
-                else:
-                    """
-                    kui hinne on tühi, siis läheb siia
-                    """
-                    #puuduv_ainepunkt += ainepunktid[i]
-                    puuduvad.append(ainepunktid[i])
+    return puuduvate_hinde_arvutaja(hinnete_summa, ainepunktide_summa, puuduvad_ained, soovitud)
 
-    puuduv_ap = sum(puuduvad)
-    kogu_ap = ainepunktide_summa + puuduv_ap
-        #print(summa, 'summa')
-        #print(ainepunktide_summa, 'ainepunktide_summa')
-        #print(puuduv_ainepunkt, 'puuduv_ainepunkt')
-    """
-    Proovime kõiki puuduvaid hindeid vahemikus 1-5
-    """
-    kombinatsioonid = itertools.product(range(1, 6), repeat=len(puuduvad))
 
-    väiksem_summa = 0
-    
-    for kombinatsioon in kombinatsioonid:
-        #print(kombinatsioon)
-        uus_summa = summa
-        uus_ap = []
-        """
-        loopime kõik puuduvad hinded läbi, ja lisame uuele summale kombinatsioon hinne ja selle ainepunkt
-        """
-        for j in range(len(puuduvad)):
-            uus_summa += kombinatsioon[j] * puuduvad[j]
-            #print(ainepunktid[puuduvad[j]])
-            uus_ap.append(puuduvad[j])
-        
-        keskmine = int((uus_summa / kogu_ap) * 10) / 10
-        """
-        Kui keskmine on suurem või võrdne kui soovitud ja "väiksem_summa" on tühi või leiame väiksem_summa abil,
-        mis on kõige väiksemad hinded ja nende ainepunktid, millega saab soovitud hinnet,
-        siis lisame või muudame "sobivad" väärtust
-        """
-        if keskmine >= soovitud:
-            if väiksem_summa == 0 or uus_summa < väiksem_summa:
-                #print(uus_summa, väiksem_summa, keskmine, uus_ap)
-                sobivad = list(zip(kombinatsioon, uus_ap))
-                #sobivad.append(kombinatsioon)
-                väiksem_summa = uus_summa
+"""
+siia lisame frontist aine hinded, ainepunktid ja soovitud hinne (õppekava vaade)
+"""
 
-    
-    if not sobivad:
-        return "soovitud hinne pole võimalik saada"
-
-    print(väiksem_summa, 'väiksem_summa')
-    return sobivad
-
-hinded_list = [[5, '', ''], [5, '', ''], [5, 3, '', '']]
+hinded_list = [[4, 4, 4], [5, 2, 5], [5, 5, 1, 3]]
 ainepunktid_list = [[6, 6, 6], [6, 6, 6], [6, 6, 6, 3]]
+soovitud = 3
+
+print(õppekava_arvutaja(hinded_list, ainepunktid_list, soovitud))
+
+hinded_list = [[1, '', ''], [5, '', ''], [5, 5, '', '']]
+ainepunktid_list = [[6, 6, 6], [6, 6, 6], [6, 6, 6, 3]]
+soovitud = 5
+
+print(õppekava_arvutaja(hinded_list, ainepunktid_list, soovitud))
+
+hinded_list = [['', '', '', '', '', ''], ['', '', '', '', '', '']]
+ainepunktid_list = [[6, 6, 6, 6, 3, 3], [6, 6, 6, 6, 3, 3]]
 soovitud = 4
 
-#print(üld_ennustaja(hinded_list, ainepunktid_list, soovitud))
-
-hinded_list = [[1, '', '', '', '', ''], ['', '', '', '', '', '']]
-ainepunktid_list = [[6, 6, 6, 6, 3, 3], [6, 6, 6, 6, 3, 3]]
-
-#print(üld_ennustaja(hinded_list, ainepunktid_list, soovitud))
+print(õppekava_arvutaja(hinded_list, ainepunktid_list, soovitud))

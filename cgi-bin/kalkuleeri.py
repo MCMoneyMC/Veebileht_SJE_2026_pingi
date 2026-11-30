@@ -18,6 +18,6 @@ for i in range(len(hinded)):
     if hinded[i] != '':
         hinded[i] = int(hinded[i])
     if mahud[i] != '':
-        mahud[i] = int(mahud[i])
+        mahud[i] = float(mahud[i])
 
 print(kalkulaator(hinded, mahud, float(soovitud_str)))

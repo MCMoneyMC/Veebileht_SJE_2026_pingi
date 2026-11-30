@@ -1,3 +1,5 @@
+
+// Lehe laadimisel lisab Header, Footeri ning kalkulaatori elemendid vastavalt lehele
 document.addEventListener("DOMContentLoaded", async () => {
   const header = document.querySelector("header");
   const footer = document.querySelector("footer");
@@ -16,6 +18,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   await lisaTemplate(calculatingSection, calculatingTemplate);
 });
 
+// Lisab Semestri alalehele kalkulaatori elmendid
 async function initSemester() {
   const studiesContainer = document.querySelector(".studies-container");
   const rowTemplate = await laeTemplate("additional_html/templates.html", "study-row-template");
@@ -26,6 +29,7 @@ async function initSemester() {
   await lisaTemplate(studiesContainer, buttonTemplate);
 }
 
+// Lisab Õppekava alalehele kalkulaatori elmendid
 async function initOppekava() {
   const rowTemplate = await laeTemplate("additional_html/templates.html", "study-row-template");
   const buttonTemplate = await laeTemplate("additional_html/templates.html", "button-template");
@@ -39,6 +43,7 @@ async function initOppekava() {
   }
 }
 
+// Laeb template failist elemendi template'i
 async function laeTemplate(file, templateId) {
   const response = await fetch(file);
   const html = await response.text();
@@ -49,11 +54,13 @@ async function laeTemplate(file, templateId) {
   return doc.getElementById(templateId);
 }
 
+// Lisab template'i klooni antud konteinerisse
 async function lisaTemplate(container, template) {
   const row = template.content.cloneNode(true);
   container.appendChild(row);
 }
 
+// Lisab kalkulaatorile uue rea
 async function lisaUusRida(button) {
   const container = button.closest(".studies-container");
   const template = await laeTemplate("additional_html/templates.html", "study-row-template");
@@ -62,11 +69,13 @@ async function lisaUusRida(button) {
   container.insertBefore(row, buttons);
 }
 
+// Kustutab kalkulaatori rea
 function kustutaRida(button) {
   const row = button.closest(".study-row");
   row.remove();
 }
 
+// Tühjendab ühe semestri kõikide ridade sisud kalkulaatoris
 function tühjendaRidadeSisud(button) {
   const container = button.closest(".studies-container");
   const rows = container.querySelectorAll(".study-row");

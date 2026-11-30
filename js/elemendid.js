@@ -1,4 +1,11 @@
 document.addEventListener("DOMContentLoaded", async () => {
+  const header = document.querySelector("header");
+  const footer = document.querySelector("footer");
+  const headerTemplate = await laeTemplate("additional_html/templates.html", "header-template");
+  const footerTemplate = await laeTemplate("additional_html/templates.html", "footer-template");
+  await lisaTemplate(header, headerTemplate);
+  await lisaTemplate(footer, footerTemplate);
+
   if (window.location.pathname.endsWith("semester.html")) {
     await initSemester();
   } else if (window.location.pathname.endsWith("oppekava.html")) {
@@ -13,7 +20,7 @@ async function initSemester() {
   const studiesContainer = document.querySelector(".studies-container");
   const rowTemplate = await laeTemplate("additional_html/templates.html", "study-row-template");
   const buttonTemplate = await laeTemplate("additional_html/templates.html", "button-template");
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 5; i++) {
     await lisaTemplate(studiesContainer, rowTemplate);
   }
   await lisaTemplate(studiesContainer, buttonTemplate);
@@ -25,7 +32,7 @@ async function initOppekava() {
   const semesterContainers = document.querySelectorAll(".semester-block");
   for (const semesterContainer of semesterContainers) {
     const studiesContainer = semesterContainer.querySelector(".studies-container");
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 5; i++) {
       await lisaTemplate(studiesContainer, rowTemplate);
     }
       await lisaTemplate(studiesContainer, buttonTemplate);

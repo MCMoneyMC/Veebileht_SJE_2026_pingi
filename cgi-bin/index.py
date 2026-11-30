@@ -6,7 +6,7 @@ def arvuta_puuduvad_hinded(läbitud_hinnete_summa_kaalutud, kogu_ainepunktide_su
         sobiv_hinne = leia_vähim_võimalik(läbitud_hinnete_summa_kaalutud, puuduvad_ained[i:], kaalutud_lävend)
 
         if sobiv_hinne == -1:
-            return "Soovitud lävendit pole võimalik saavutada."
+            return -1
         
         sobivad.append((sobiv_hinne, puuduvad_ained[i]))
         läbitud_hinnete_summa_kaalutud += sobiv_hinne * puuduvad_ained[i]
@@ -48,6 +48,8 @@ def vormista_väljund(väljund):
     for maht in sorted(väljund.keys(), reverse=True):
         hinded = väljund[maht]
         hinded_str = ", ".join(str(hinded_tähtedena[hinne]) for hinne in hinded)
+        if maht == int(maht):
+            maht = int(maht)
         väljund_sõne += f"\n{maht} EAP ained: {hinded_str}."
     väljund_sõne += f"\nSee annab kokku keskmise hinde vähemalt {keskmine}."
     return väljund_sõne
@@ -65,10 +67,15 @@ def kalkulaator(hinded_list, ainepunktid_list, soovitud):
             puuduvad_ained.append(maht)
 
     if puuduvad_ained == []:
-        if kaalutud_hinnete_summa >= soovitud:
+        if int(kaalutud_hinnete_summa / sum(ainepunktid_list) * 100) / 100 >= soovitud:
             return "Soovitud hinne on juba saavutatud."
         else:
             return "Soovitud hinnet pole võimalik saavutada."
 
-    sobivad_hinded_mahud_keskmine = kategoriseeri_väljund(arvuta_puuduvad_hinded(kaalutud_hinnete_summa, sum(ainepunktid_list), puuduvad_ained, soovitud))
+    hinded_mahud_keskmine = arvuta_puuduvad_hinded(kaalutud_hinnete_summa, sum(ainepunktid_list), puuduvad_ained, soovitud)
+
+    if hinded_mahud_keskmine == -1:
+        return "Soovitud hinnet pole võimalik saavutada."
+    
+    sobivad_hinded_mahud_keskmine = kategoriseeri_väljund(hinded_mahud_keskmine)
     return vormista_väljund(sobivad_hinded_mahud_keskmine)

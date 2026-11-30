@@ -1,34 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head></head>
+    <body>
+        <template id="study-row-template">
+            <div class="study-row">
+                <button type="button" class="delete-row-btn" onclick="kustutaRida(this)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash preview-icon"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> <!--https://lucide.dev/icons/trash-->
+                </button>
+                <input type="text" class="study-code" placeholder="Aine kood">
+                <input type="text" class="study-name" placeholder="Aine nimi">
+                <input type="number" class="study-eap" min="0.25" step="0.25" placeholder="EAP" onchange="if(this.value !== '' && this.value < 0.25) this.value = 0.25;">
+                <select class="study-grade">
+                    <option value="">Vali hinne</option>
+                    <option value="5">A</option>
+                    <option value="4">B</option>
+                    <option value="3">C</option>
+                    <option value="2">D</option>
+                    <option value="1">E</option>
+                    <option value="0">F</option>
+                </select>
+            </div>
+        </template>
+        <template id="button-template"> 
+            <div class="semester-btns">
+                <button type="button" class="add-row-btn" onclick="lisaUusRida(this)">Lisa rida</button>
+                <button type="button" class="delete-btn" onclick="tühjendaRidadeSisud(this)">Tühjenda</button>
+            </div>
+        </template>
+        <template id="calculating-section-template">
+            <label for="desired-threshold">Soovitud lävend:</label>
+            <input type="number" id="desired-threshold" min="0" max="5" step="0.01" placeholder="nt 4.0" oninput="if(this.value > 5) this.value = 5; if(this.value < 0) this.value = 0;">
+            <button type="button" id="calculate-btn" onclick="kalkuleeri()">Kalkuleeri</button>
+            <div id="answers-container">
+                <pre id="tulemus"></pre>
+            </div>
+        </template>
+        <template id="header-template">
+            <a href="index.html" class="logo"><img src="./img/logo.svg" alt="KKH logo"></a>
+            <nav>
+                <a href="semester.html" class="semester-nav">Semestri KKH</a>
+                <a href="oppekava.html" class="oppekava-nav">Õppekava KKH</a>
+            </nav>
+        </template>
+        <template id="footer-template">
+            <a href="index.html" class="logo"><img src="./img/logo.svg" alt="KKH logo"></a>
+            <div class="moto">
+                <p>Kui juba keskmine, siis parem olgu see ka kaalutud.</p>
+            </div>
+            <div class="authors">
+                <p>Alvar Liigus, Lars Tristan Lepik, Karl Markus Vaher © 2026 Kõik õigused kaitstud.</p>
+            </div>
+        </template>
+    </body>
+</html>
 
-<template id="study-row-template">
-    <div class="study-row">
-        <button type="button" class="delete-row-btn" onclick="kustutaRida(this)">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash preview-icon"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> <!--https://lucide.dev/icons/trash-->
-        </button>
-        <input type="text" class="study-code" placeholder="Aine kood">
-        <input type="text" class="study-name" placeholder="Aine nimi">
-        <input type="number" class="study-eap" min="1" step="0.25" maxlength="4" placeholder="EAP"> <!--Kas tõkestada EAP-de suurust ja kas piirata mitu tähemärki saab sisestada, kasutaja saab ka sisestada e praegusel hetkel?-->
-        <select class="study-grade">
-            <option value="">Vali hinne</option>
-            <option value="5">A</option>
-            <option value="4">B</option>
-            <option value="3">C</option>
-            <option value="2">D</option>
-            <option value="1">E</option>
-            <option value="0">F</option>
-        </select>
-    </div>
-</template>
-<template id="button-template"> 
-    <div class="semester-btns">
-        <button type="button" class="add-row-btn" onclick="lisaUusRida(this)">Lisa rida</button>
-        <button type="button" class="delete-btn" onclick="tühjendaRidadeSisud(this)">Tühjenda</button>
-    </div>
-</template>
-<template id="calculating-section-template">
-    <section class="calculating-section">
-                <label for="desired-threshold">Soovitud lävend</label>
-                <input type="number" id="desired-threshold" min="0" max="5" step="0.01" placeholder="nt 4.0">
-                <button type="button" id="calculate-btn" onclick="kalkuleeri()">Kalkuleeri</button>
-            </section>
-    </section>
-</template>

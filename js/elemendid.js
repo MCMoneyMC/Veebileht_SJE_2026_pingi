@@ -8,14 +8,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   await lisaTemplate(header, headerTemplate);
   await lisaTemplate(footer, footerTemplate);
 
-  if (window.location.pathname.endsWith("semester.html")) {
-    await initSemester();
-  } else if (window.location.pathname.endsWith("oppekava.html")) {
-    await initOppekava();
+  if (!window.location.pathname.endsWith("index.html")) {
+    if (window.location.pathname.endsWith("semester.html")) {
+      await initSemester();
+    } else if (window.location.pathname.endsWith("oppekava.html")) {
+      await initOppekava();
+    }
+    const calculatingSection = document.querySelector(".calculating-section");
+    const calculatingTemplate = await laeTemplate("additional_html/templates.html", "calculating-section-template");
+    await lisaTemplate(calculatingSection, calculatingTemplate);
   }
-  const calculatingSection = document.querySelector(".calculating-section");
-  const calculatingTemplate = await laeTemplate("additional_html/templates.html", "calculating-section-template");
-  await lisaTemplate(calculatingSection, calculatingTemplate);
 });
 
 // Lisab Semestri alalehele kalkulaatori elmendid

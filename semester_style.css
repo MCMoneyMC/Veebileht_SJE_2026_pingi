@@ -1,0 +1,288 @@
+* {
+  box-sizing: border-box;
+}
+
+nav .semester-nav{
+  background-color: white;
+  color: #09185f;
+  border-radius: 5px; 
+}
+
+nav .semester-nav:hover{
+  background-color: rgb(255,255,255,0.25);
+  outline-color: white;
+}
+
+.active {
+  background-color: #063f3f;
+  color: cyan;
+  border-radius: 5px;
+}
+
+main {
+  background: linear-gradient(135deg, #09185f 0%, #0a2ed1 50%, #09185f 100%);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.semester-heading {
+  color: white;
+}
+
+.semester-block {
+  width: 100%;
+  max-width: 800px;
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 20px 30px;
+  min-height: 500px;
+  border-radius: 25px;
+  transition: all 0.25s ease;
+  color: white;
+}
+
+.semester-block:hover {
+  border: 1px solid cyan;
+  box-shadow: 0px 0px 20px 1px cyan;
+  transform: scale(1.02);
+}
+
+.studies-container {
+  width: 100%;
+  padding: 20px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 5px;
+}
+
+.study-row {
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 5px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 5px;
+  align-items: center;
+  width: 100%;
+  padding: 0px 5px 0px 0px;
+}
+
+.delete-row-btn {
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 5px;
+  color: red;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  justify-self: start;
+  transition: all 0.05s ease-in-out;
+  width: auto;
+  padding: 10px;
+}
+
+.delete-row-btn:hover {
+  scale: 1.2;
+  background: #ffffff50;
+}
+
+svg {
+  scale: 1.2;
+}
+
+svg:hover {
+  animation: shake 0.5s;
+  scale: 1.3;
+}
+
+@keyframes shake {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(5deg); }
+  50% { transform: rotate(0deg); }
+  75% { transform: rotate(-5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 5px;
+  color: #09185f;
+  font-weight: 650;
+  font-size: 16px;
+}
+
+select option {
+  color: #09185f;
+  font-weight: 650;
+}
+
+input::placeholder {
+  color: #09185f;
+  font-weight: 650;
+}
+
+.semester-btns {
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 5px;
+  padding: 20px 30px;
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  min-height: 100px;
+}
+
+.calculating-section {
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 20px 30px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  min-height: 100px;
+  font-size: 18px;
+  font-weight: 650;
+  color: white;
+}
+
+.add-row-btn, .delete-btn {
+    width: 100%;
+    max-width: 100px;
+    box-sizing: border-box;
+    font-size: 18px;
+    font-weight: 650;
+    white-space: normal;
+    box-sizing: border-box;
+    border-radius: 5px;
+    border: 2px cyan solid;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #09185f;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+    overflow: hidden;
+    background-color: cyan;
+}
+
+.add-row-btn::before, .delete-btn::before {
+    content: "";
+    position: absolute;
+    width: 48px;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: block;
+    top: 0;
+    left: -100px;
+    transform: skewX(-45deg) translateX(0);
+    transition: none;
+}
+
+.add-row-btn:hover, .delete-btn:hover {
+    background-color: rgb(0, 255, 255, 0.25);
+    color: white;
+}
+
+.add-row-btn:hover::before, .delete-btn:hover::before {
+    transform: skewX(-45deg) translateX(600px);
+    transition: all 0.5s ease-in-out;
+}
+
+#answers-container {
+  grid-column: 1 / span 3;
+  width: 100%;
+}
+
+#tulemus {
+  white-space: pre-wrap;
+  font-family: "Raleway", sans-serif;
+  font-size: 16px;
+  margin: 0;
+}
+
+#desired-threshold {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  justify-self: start;
+}
+
+#calculate-btn {
+    width: 100%;
+    max-width: 160px;
+    padding: 10px 8px;
+    min-height: 60px;
+    box-sizing: border-box;
+    font-size: 18px;
+    font-weight: 650;
+    white-space: normal;
+    box-sizing: border-box;
+    border-radius: 5px;
+    border: 2px cyan solid;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #09185f;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+    overflow: hidden;
+    background-color: cyan;
+}
+
+.calculating-section label {
+  justify-self: end;
+}
+
+#calculate-btn::before {
+    content: "";
+    position: absolute;
+    width: 48px;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: block;
+    top: 0;
+    left: -100px;
+    transform: skewX(-45deg) translateX(0);
+    transition: none;
+}
+
+#calculate-btn:hover {
+    background-color: rgb(0, 255, 255, 0.25);
+    color: white;
+}
+
+#calculate-btn:hover::before {
+    transform: skewX(-45deg) translateX(600px);
+    transition: all 0.5s ease-in-out;
+}
+
+@media screen and (max-width: 1024px) {
+  .semester-block, .studies-container {
+    padding: 15px;
+  }
+  .studies-container {
+    gap: 25px;
+  }
+  .study-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px 10px 10px 10px;
+  }
+}
